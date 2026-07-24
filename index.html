@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anvaya — अन्वय</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&family=Noto+Serif+Devanagari:wght@400;500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-block">
+      <div class="logo-en">Anvaya</div>
+      <div class="logo-sa">अन्वय</div>
+    </div>
+    <div class="rule">
+      <span class="rule-glyph">✦</span>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <button class="tab-btn active" onclick="switchTab('enhance')">Enhance</button>
+    <span class="tab-sep">·</span>
+    <button class="tab-btn" onclick="switchTab('translate')">Translate</button>
+  </div>
+
+  <div class="tab-rule"></div>
+
+  <main>
+
+    <!-- TRANSLATE -->
+    <div class="panel" id="panel-translate">
+
+      <div>
+        <div style="margin-bottom:10px;">
+          <span class="ctrl-label">Language Pair</span>
+        </div>
+        <div class="controls">
+          <select id="src-lang">
+            <option selected>Auto-detect</option>
+            <option>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Italian</option>
+            <option>Portuguese</option>
+            <option>Dutch</option>
+            <option>Russian</option>
+            <option>Chinese (Simplified)</option>
+            <option>Chinese (Traditional)</option>
+            <option>Japanese</option>
+            <option>Korean</option>
+            <option>Hindi</option>
+            <option>Bengali</option>
+            <option>Tamil</option>
+            <option>Telugu</option>
+            <option>Marathi</option>
+            <option>Arabic</option>
+            <option>Hebrew</option>
+            <option>Turkish</option>
+            <option>Thai</option>
+            <option>Vietnamese</option>
+            <option>Indonesian</option>
+            <option>Tagalog</option>
+            <option>Greek</option>
+            <option>Polish</option>
+            <option>Swedish</option>
+            <option>Norwegian</option>
+            <option>Danish</option>
+            <option>Finnish</option>
+          </select>
+          <button class="swap-btn" title="Swap languages" onclick="swapLangs()">⇄</button>
+          <select id="tgt-lang">
+            <option>English</option>
+            <option selected>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Italian</option>
+            <option>Portuguese</option>
+            <option>Dutch</option>
+            <option>Russian</option>
+            <option>Chinese (Simplified)</option>
+            <option>Chinese (Traditional)</option>
+            <option>Japanese</option>
+            <option>Korean</option>
+            <option>Hindi</option>
+            <option>Bengali</option>
+            <option>Tamil</option>
+            <option>Telugu</option>
+            <option>Marathi</option>
+            <option>Arabic</option>
+            <option>Hebrew</option>
+            <option>Turkish</option>
+            <option>Thai</option>
+            <option>Vietnamese</option>
+            <option>Indonesian</option>
+            <option>Tagalog</option>
+            <option>Greek</option>
+            <option>Polish</option>
+            <option>Swedish</option>
+            <option>Norwegian</option>
+            <option>Danish</option>
+            <option>Finnish</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label">Your Words</span>
+            <span class="char-count" id="trans-char-count">0 chars</span>
+          </div>
+          <textarea id="trans-input" placeholder="Inscribe your words here…"
+            oninput="updateCharCount(this,'trans-char-count')"></textarea>
+        </div>
+
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label" id="trans-out-label">Translation</span>
+            <button class="copy-btn" onclick="copyOutput('trans-output')">Copy</button>
+          </div>
+          <div class="output-area empty" id="trans-output">The rendered translation shall appear here…</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="trans-btn" onclick="runTranslate()">
+          <span>Translate</span>
+        </button>
+        <button class="btn-ghost" onclick="clearPanel('translate')">Clear</button>
+        <div class="error-msg" id="trans-error"></div>
+      </div>
+
+    </div>
+
+    <!-- ENHANCE -->
+    <div class="panel active" id="panel-enhance">
+
+      <div>
+        <div style="margin-bottom:10px;">
+          <span class="ctrl-label">Manner of Refinement</span>
+        </div>
+        <div class="chips">
+          <div class="chip active" data-style="Fix Grammar & Spelling" onclick="selectChip(this)">Fix Grammar</div>
+          <div class="chip" data-style="Professional & Formal" onclick="selectChip(this)">Professional</div>
+          <div class="chip" data-style="Casual & Friendly" onclick="selectChip(this)">Casual</div>
+          <div class="chip" data-style="Concise & Punchy" onclick="selectChip(this)">Concise</div>
+          <div class="chip" data-style="Detailed & Elaborate" onclick="selectChip(this)">Elaborate</div>
+          <div class="chip" data-style="Creative & Expressive" onclick="selectChip(this)">Creative</div>
+          <div class="chip" data-style="Empathetic & Personal" onclick="selectChip(this)">Personal Touch</div>
+          <div class="chip" data-style="Academic & Scholarly" onclick="selectChip(this)">Academic</div>
+          <div class="chip" data-style="Simple & Easy to Read" onclick="selectChip(this)">Simplify</div>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label">Your Text</span>
+            <span class="char-count" id="enh-char-count">0 chars</span>
+          </div>
+          <textarea id="enh-input" placeholder="Lay forth the text to be refined…"
+            oninput="updateCharCount(this,'enh-char-count')"></textarea>
+        </div>
+
+        <div class="editor-box">
+          <div class="editor-header">
+            <span class="editor-label" id="enh-output-label">Refined</span>
+            <button class="copy-btn" onclick="copyOutput('enh-output')">Copy</button>
+          </div>
+          <div class="output-area empty" id="enh-output">The refined passage shall appear here…</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="enh-btn" onclick="runEnhance()">
+          <span>Refine</span>
+        </button>
+        <button class="btn-ghost" onclick="clearPanel('enhance')">Clear</button>
+        <div class="error-msg" id="enh-error"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div class="footer-rule"></div>
+  <footer>
+    <div class="footer-text">❧ &nbsp; Anvaya · अन्वय · connection or natural order of words &nbsp; ❧</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
