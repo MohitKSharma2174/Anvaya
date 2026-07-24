@@ -95,13 +95,6 @@ function copyOutput(id) {
 // ════════════════════════════════════════════════════════════════════════════════
 
 async function streamClaude(prompt, outputId, btnId, errorId, btnLabel) {
-  // Validate API key
-  if (!API_CONFIG.apiKey) {
-    const errEl = document.getElementById(errorId);
-    errEl.textContent = 'API key missing';
-    errEl.classList.add('show');
-    return;
-  }
 
   const outEl = document.getElementById(outputId);
   const btn = document.getElementById(btnId);
@@ -113,18 +106,13 @@ async function streamClaude(prompt, outputId, btnId, errorId, btnLabel) {
   outEl.innerHTML = '<span class="cursor"></span>';
 
   try {
-    const res = await fetch(API_CONFIG.apiUrl, {
+    const res = await fetch('/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${API_CONFIG.apiKey}`,
-        'HTTP-Referer': 'https://anvaya.local',
-        'X-Title': 'Anvaya'
       },
       body: JSON.stringify({
-        model: 'nvidia/nemotron-3-super-120b-a12b:free',
-        messages: [{ role: 'user', content: prompt }],
-        max_tokens: 1000
+          prompt
       })
     });
 
@@ -134,7 +122,7 @@ async function streamClaude(prompt, outputId, btnId, errorId, btnLabel) {
     }
 
     const data = await res.json();
-    const text = data.choices?.[0]?.message?.content || '';
+    const text = data.result || '';
 
     if (!text) throw new Error('No response received.');
     outEl.textContent = text;
